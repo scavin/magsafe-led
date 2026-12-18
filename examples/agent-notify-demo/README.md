@@ -9,7 +9,7 @@
 | 开始执行长任务 | `working` | 绿灯脉冲 2 秒 | 是 |
 | 等待人工确认 / 权限审批 | `needs_attention` | **绿橙交替闪烁 5 秒**（高优先级） | 是 |
 | 编译 / 测试失败 | `error` | **橙灯快闪 4 次**（高优先级） | 是 |
-| 任务顺利完成 | `task_done` | **绿灯连闪 3 次** | 是 |
+| 任务顺利完成 | `task_done` | **绿橙交替闪烁 10 次（约 8 秒）** | 是 |
 
 ---
 
@@ -76,7 +76,7 @@ claude mcp add magsafe-led -- /usr/local/bin/magsafe-led-mcp
 编辑 `~/.codex/config.toml`：
 
 ```toml
-# 1. 每轮任务结束自动触发 MagSafe 绿灯闪烁 3 次（零 Token 消耗）
+# 1. 每轮任务结束自动触发 MagSafe 绿橙交替闪烁 10 次（零 Token 消耗）
 notify = ["/path/to/magsafe-led/examples/agent-notify-demo/agent-led-notify.sh", "codex"]
 
 # 2. 注册 MCP Server（供 Codex 在等待确认或长任务节点主动控制灯光）
@@ -106,7 +106,7 @@ Antigravity 支持全局配置（`~/.gemini/config/`，对所有项目生效）�
 
 ### 2. 配置全局 Hooks（`~/.gemini/config/hooks.json`，零 Token 消耗自动触发）
 
-- **`Stop`**：Antigravity 本轮真正执行完毕（`fullyIdle: true`）时自动绿闪 3 次；报错中断时自动橙闪 4 次；如果你手动点取消（`USER_CANCELED`）或仍有后台任务在跑（`fullyIdle: false`），则静默不误报。
+- **`Stop`**：Antigravity 本轮真正执行完毕（`fullyIdle: true`）时自动绿橙交替闪烁 10 次；报错中断时自动橙闪 4 次；如果你手动点取消（`USER_CANCELED`）或仍有后台任务在跑（`fullyIdle: false`），则静默不误报。
 - **`PreToolUse`（`ask_question`）**：Antigravity 弹出选择框等你确认时，自动绿橙交替闪烁 5 秒。
 
 ```json

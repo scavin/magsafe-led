@@ -73,7 +73,7 @@ trigger_via_cli() {
 
   case "${event}" in
     task_done)
-      "${CLI_BIN}" blink green --count 3 --interval 400ms --priority "${priority}" --dedupe-key "${dedupe}" >/dev/null 2>&1 || true
+      "${CLI_BIN}" blink alternate --count 10 --interval 400ms --priority "${priority}" --dedupe-key "${dedupe}" >/dev/null 2>&1 || true
       ;;
     needs_attention)
       "${CLI_BIN}" blink alternate --interval 500ms --duration 5s --priority "${priority}" --policy coalesce --dedupe-key "${dedupe}" >/dev/null 2>&1 || true

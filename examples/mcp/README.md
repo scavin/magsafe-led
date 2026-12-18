@@ -8,7 +8,7 @@
 
 | 工具名 | 用途 |
 | :--- | :--- |
-| `magsafe_led_notify` | 语义化通知预设：`task_done`（绿闪 3 次）、`needs_attention`（绿橙交替 5 秒）、`error`（橙闪 4 次）、`working`（绿灯脉冲 2 秒） |
+| `magsafe_led_notify` | 语义化通知预设：`task_done`（绿橙交替 10 次）、`needs_attention`（绿橙交替 5 秒）、`error`（橙闪 4 次）、`working`（绿灯脉冲 2 秒） |
 | `magsafe_led_status` | 查询指示灯当前状态、电源连接、电量与任务队列 |
 | `magsafe_led_set` | 单色常亮/熄灭（默认 5 秒自动恢复系统控制） |
 | `magsafe_led_blink` | 单色或交替闪烁 |

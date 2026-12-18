@@ -90,9 +90,9 @@ sleep "${PAUSE_ERROR}"
 echo ""
 
 echo "4) [任务完成!] 所有修改通过测试，Agent 交付结果..."
-echo "   -> 指示灯：绿色连闪 3 次，随后自动归还 macOS 系统控制 (event=task_done)"
+echo "   -> 指示灯：绿橙交替闪烁 10 次，随后自动归还 macOS 系统控制 (event=task_done)"
 call_mcp_tool "magsafe_led_notify" '{"event":"task_done","dedupe_key":"demo-agent"}'
-sleep "${PAUSE_DONE}"
+sleep 9
 echo ""
 
 echo "演练结束：MagSafe 指示灯已自动恢复 macOS 系统控制。"

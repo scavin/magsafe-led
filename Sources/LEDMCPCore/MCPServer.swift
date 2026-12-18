@@ -146,9 +146,9 @@ public struct MCPServer: Sendable {
                         priority: priority ?? .normal,
                         policy: policy ?? .enqueue,
                         dedupeKey: dedupeKey ?? "mcp-task-done",
-                        colors: [.green],
+                        colors: [.green, .amber],
                         intervalMs: 400,
-                        count: 3
+                        count: 10
                     )
                 )
             case "needs_attention":
@@ -322,7 +322,7 @@ public struct MCPServer: Sendable {
             ]),
             .object([
                 "name": .string("magsafe_led_notify"),
-                "description": .string("Trigger a semantic physical LED notification on the MacBook MagSafe 3 cable: task_done (green blink 3x), needs_attention (green/amber alternate blink 5s), error (amber blink 4x), working (brief green pulse 2s)."),
+                "description": .string("Trigger a semantic physical LED notification on the MacBook MagSafe 3 cable: task_done (green/amber alternate blink 10x), needs_attention (green/amber alternate blink 5s), error (amber blink 4x), working (brief green pulse 2s)."),
                 "inputSchema": .object([
                     "type": .string("object"),
                     "properties": .object([
