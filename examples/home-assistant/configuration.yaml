@@ -1,0 +1,26 @@
+# Home Assistant `rest_command` 示例（适用于运行在同一台 Mac 或通过本机 SSH 隧道转发的场景）
+# 注意：magsafe-led-api 默认仅监听 127.0.0.1:8765，切勿直接暴露到不可信局域网。
+# 如 Home Assistant 在局域网其他主机上，建议通过 SSH 本地端口转发（ssh -L 8765:127.0.0.1:8765 ...）访问。
+
+rest_command:
+  magsafe_led_green:
+    url: "http://127.0.0.1:8765/v1/led"
+    method: POST
+    headers:
+      Authorization: "Bearer !secret magsafe_api_token"
+      Content-Type: "application/json"
+    payload: '{"mode": "green", "duration_ms": 5000, "priority": "normal"}'
+
+  magsafe_led_doorbell_alert:
+    url: "http://127.0.0.1:8765/v1/blink"
+    method: POST
+    headers:
+      Authorization: "Bearer !secret magsafe_api_token"
+      Content-Type: "application/json"
+    payload: '{"colors": ["green", "amber"], "interval_ms": 350, "duration_ms": 6000, "priority": "high", "policy": "coalesce", "dedupe_key": "ha-doorbell"}'
+
+  magsafe_led_reset:
+    url: "http://127.0.0.1:8765/v1/reset"
+    method: POST
+    headers:
+      Authorization: "Bearer !secret magsafe_api_token"
